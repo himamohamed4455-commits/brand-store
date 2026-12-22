@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اسم البراند | ملابس حريمي</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+        
+        :root {
+            --primary: #222222;
+            --accent: #b88a7d; /* لون روز جولد هادي مناسب للملابس الحريمي */
+            --bg: #faf8f6;
+            --card-bg: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background-color: var(--bg); color: var(--primary); padding-bottom: 80px; }
+
+        /* الهيدر */
+        header {
+            background: var(--card-bg);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo { font-size: 22px; font-weight: 700; letter-spacing: 1px; color: var(--primary); }
+        .cart-btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* البانر الرئيسي */
+        .hero {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1200&q=80') center/cover;
+            color: white;
+            margin-bottom: 30px;
+        }
+        .hero h1 { font-size: 32px; margin-bottom: 10px; }
+        .hero p { font-size: 16px; opacity: 0.95; }
+
+        /* شبكة المنتجات */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 15px; }
+        .section-title { font-size: 22px; margin-bottom: 20px; text-align: center; }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card img { width: 100%; height: 280px; object-fit: cover; }
+        .product-info { padding: 15px; flex-grow: 1; display: flex; flex-direction: column; }
+        .product-title { font-size: 17px; font-weight: 700; margin-bottom: 5px; }
+        .product-price { color: var(--accent); font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+        
+        .size-select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .add-btn {
+            width: 100%;
+            padding: 10px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: auto;
+            transition: 0.2s;
+        }
+        .add-btn:hover { background: var(--accent); }
+
+        /* نافذة السلة */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+        .modal-content {
+            background: #fff;
+            width: 100%;
+            max-width: 450px;
+            border-radius: 12px;
+            padding: 20px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .close-btn { background: none; border: none; font-size: 22px; cursor: pointer; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f1f1; font-size: 14px; }
+        .remove-btn { color: #d9534f; background: none; border: none; cursor: pointer; font-weight: bold; }
+        .total-row { font-size: 18px; font-weight: 700; margin: 15px 0; display: flex; justify-content: space-between; }
+        
+        .customer-form input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        .whatsapp-btn {
+            width: 100%;
+            padding: 12px;
+            background: #25D366;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">اسم البراند</div>
+        <button class="cart-btn" onclick="openCart()">
+            السلة (<span id="cart-count">0</span>)
+        </button>
+    </header>
+
+    <section class="hero">
+        <h1>كولكشن الموسم الجديد</h1>
+        <p>إطلالة عصرية ومريحة تناسبك في كل وقت</p>
+    </section>
+
+    <div class="container">
+        <h2 class="section-title">أحدث الموديلات</h2>
+        <div class="products-grid" id="products-list">
+            <!-- المنتجات هتظهر هنا تلقائياً من الجافاسكريبت -->
+        </div>
+    </div>
+
+    <!-- نافذة السلة وتأكيد الطلب -->
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>سلة التسوق</h3>
+                <button class="close-btn" onclick="closeCart()">×</button>
+            </div>
+            <div id="cart-items"></div>
+            <div class="total-row">
+                <span>الإجمالي:</span>
+                <span id="cart-total">0 ج.م</span>
+            </div>
+            <div class="customer-form">
+                <input type="text" id="cust-name" placeholder="الاسم بالكامل" required>
+                <input type="tel" id="cust-phone" placeholder="رقم الموبايل" required>
+                <input type="text" id="cust-address" placeholder="المحافظة والعنوان بالتفصيل" required>
+            </div>
+            <button class="whatsapp-btn" onclick="sendOrderToWhatsApp()">تأكيد الطلب عبر واتساب</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. حط رقم الواتساب بتاعك هنا بكود الدولة (مثال لمصر: 201012345678)
+        const WHATSAPP_NUMBER = "201000000000";
+
+        // 2. هنا بتضيف وتعدل منتجاتك بسهولة (الاسم، السعر، رابط الصورة، المقاسات)
+        const products = [
+            {
+                id: 1,
+                name: "بليزر أوفر سايز بيج",
+                price: 650,
+                image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=80",
+                sizes: ["S", "M", "L", "XL"]
+            },
+            {
+                id: 2,
+                name: "شميز كتان أبيض",
+                price: 420,
+                image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600&q=80",
+                sizes: ["M", "L", "XL"]
+            },
+            {
+                id: 3,
+                name: "فستان كاجوال يومي",
+                price: 550,
+                image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=80",
+                sizes: ["S", "M", "L"]
+            }
+        ];
+
+        let cart = [];
+
+        // عرض المنتجات في الصفحة
+        const productsContainer = document.getElementById('products-list');
+        products.forEach(product => {
+            const sizeOptions = product.sizes.map(s => `<option value="${s}">مقاس: ${s}</option>`).join('');
+            productsContainer.innerHTML += `
+                <div class="product-card">
+                    <img src="${product.image}" alt="${product.name}">
+                    <div class="product-info">
+                        <div class="product-title">${product.name}</div>
+                        <div class="product-price">${product.price} ج.م</div>
+                        <select class="size-select" id="size-${product.id}">
+                            ${sizeOptions}
+                        </select>
+                        <button class="add-btn" onclick="addToCart(${product.id})">إضافة للسلة</button>
+                    </div>
+                </div>
+            `;
+        });
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const size = document.getElementById(`size-${productId}`).value;
+            cart.push({ ...product, selectedSize: size });
+            updateCartUI();
+            alert(`تمت إضافة "${product.name} - مقاس ${size}" للسلة!`);
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const cartItemsDiv = document.getElementById('cart-items');
+            cartItemsDiv.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<p style="text-align:center; color:#777; padding:15px 0;">السلة فارغة حالياً</p>';
+            } else {
+                cart.forEach((item, index) => {
+                    total += item.price;
+                    cartItemsDiv.innerHTML += `
+                        <div class="cart-item">
+                            <div>
+                                <strong>${item.name}</strong><br>
+                                <small>مقاس: ${item.selectedSize} | ${item.price} ج.م</small>
+                            </div>
+                            <button class="remove-btn" onclick="removeFromCart(${index})">حذف</button>
+                        </div>
+                    `;
+                });
+            }
+            document.getElementById('cart-total').innerText = `${total} ج.م`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function openCart() { document.getElementById('cart-modal').style.display = 'flex'; updateCartUI(); }
+        function closeCart() { document.getElementById('cart-modal').style.display = 'none'; }
+
+        function sendOrderToWhatsApp() {
+            if (cart.length === 0) { alert("السلة فارغة!"); return; }
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+
+            if (!name || !phone || !address) {
+                alert("من فضلك املأ الاسم ورقم الموبايل والعنوان");
+                return;
+            }
+
+            let message = `*طلب جديد من الموقع*%0A%0A`;
+            message += `👤 *الاسم:* ${name}%0A`;
+            message += `📱 *الموبايل:* ${phone}%0A`;
+            message += `📍 *العنوان:* ${address}%0A%0A`;
+            message += `🛍️ *المنتجات:*%0A`;
+
+            let total = 0;
+            cart.forEach((item, i) => {
+                message += `${i + 1}. ${item.name} (مقاس ${item.selectedSize}) - ${item.price} ج.م%0A`;
+                total += item.price;
+            });
+
+            message += `%0A💰 *الإجمالي:* ${total} ج.م (بدون مصاريف الشحن)`;
+
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, '_blank');
+        }
+    </script>
+</body>
+</html>
