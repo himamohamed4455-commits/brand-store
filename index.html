@@ -3,293 +3,463 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DORA STOR | ملابس حريمي</title>
+  <title>Dora Store | متجر ملابس حريمي</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #ffffff;
-      --text: #18181b;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --dark: #111827;
-      --whatsapp: #25d366;
-      --whatsapp-dark: #1ebe5d;
-      --danger: #dc2626;
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #faf7f5;
+      color: #1f1a18;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif; }
-    body { background: var(--bg); color: var(--text); }
-
-    header {
-      position: sticky; top: 0; z-index: 20;
-      background: #fff; border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .brand { font-size: 20px; font-weight: 700; letter-spacing: 0.5px; }
-    .cart-btn {
-      background: var(--dark); color: #fff; border: none;
-      padding: 10px 18px; border-radius: 999px; cursor: pointer; font-size: 14px;
-    }
-
-    .hero {
-      position: relative; height: 260px; overflow: hidden;
-      background: #27272a url("photo_5825780347554173752_y.jpg") center/cover no-repeat;
-      display: flex; align-items: center; justify-content: center; text-align: center; color: #fff;
-    }
-    .hero::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0.52); }
-    .hero-content { position: relative; z-index: 1; padding: 0 16px; }
-    .hero h1 { font-size: 32px; margin-bottom: 8px; }
-    .hero p { font-size: 15px; opacity: 0.95; }
-
-    .container { max-width: 1160px; margin: 36px auto; padding: 0 20px; }
-    .section-title { text-align: center; font-size: 24px; margin-bottom: 24px; }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; }
-    .card {
-      border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
-      background: #fff; display: flex; flex-direction: column;
-    }
-    .card img { width: 100%; height: 320px; object-fit: cover; background: #f3f4f6; }
-    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-    .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .card-title { font-weight: 700; font-size: 15px; }
-    .card-price { font-weight: 700; color: var(--dark); white-space: nowrap; }
-    .card-size { font-size: 12px; color: var(--muted); }
-    select {
-      width: 100%; padding: 9px 10px; border: 1px solid var(--border);
-      border-radius: 8px; background: #fff; font-size: 14px;
-    }
-    .add-btn {
-      margin-top: auto; width: 100%; padding: 11px; border: none; border-radius: 10px;
-      background: var(--dark); color: #fff; font-size: 14px; cursor: pointer;
-    }
-
-    /* Modal */
-    .backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
-      display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px;
-    }
-    .backdrop.open { display: flex; }
-    .modal {
-      width: 100%; max-width: 490px; max-height: 90vh; overflow-y: auto;
-      background: #fff; border-radius: 20px; padding: 24px;
-    }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-    .close-btn { background: none; border: none; font-size: 22px; cursor: pointer; }
-
-    .cart-item {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 12px 0; border-bottom: 1px solid var(--border);
-    }
-    .remove-btn { background: none; border: none; color: var(--danger); cursor: pointer; font-size: 14px; }
-    .item-meta { color: var(--muted); font-size: 13px; margin-top: 4px; }
-
-    .total-row { font-size: 20px; font-weight: 700; margin: 18px 0; }
-    .form-fields { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
-    .form-fields input {
-      width: 100%; padding: 12px 14px; border: 1px solid var(--border);
-      border-radius: 10px; font-size: 14px;
-    }
-    .wa-btn {
-      width: 100%; padding: 13px; border: none; border-radius: 12px;
-      background: var(--whatsapp); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer;
-    }
-    .wa-btn:hover { background: var(--whatsapp-dark); }
-    .empty { text-align: center; color: var(--muted); padding: 24px 0; }
   </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col">
 
-  <header>
-    <button class="cart-btn" id="openCartBtn">السلة ( 0 )</button>
-    <div class="brand" id="brandName">DORA STOR</div>
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+      <a href="#" class="text-2xl font-extrabold tracking-wide text-stone-900">
+        Dora Store
+      </a>
+
+      <nav class="flex items-center gap-2 sm:gap-3">
+        <button onclick="filterProducts('all')" data-filter="all" class="filter-btn px-3 py-1.5 rounded-full text-sm font-semibold bg-stone-900 text-white">
+          الكل
+        </button>
+        <button onclick="filterProducts('hoodie')" data-filter="hoodie" class="filter-btn px-3 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200">
+          هودي
+        </button>
+        <button onclick="filterProducts('jacket')" data-filter="jacket" class="filter-btn px-3 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200">
+          جاكيت
+        </button>
+      </nav>
+
+      <button onclick="toggleCart(true)" class="relative px-4 py-2 rounded-full bg-rose-700 text-white text-sm font-bold hover:bg-rose-800 transition">
+        السلة (<span id="cart-count">0</span>)
+      </button>
+    </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-content">
-      <h1>كولكشن الموسم الجديد</h1>
-      <p>DORA STOR — وان سايز يلبس من 65 لـ 85 كيلو</p>
+  <!-- Hero -->
+  <section class="max-w-6xl mx-auto px-4 pt-10 pb-6">
+    <div class="rounded-3xl bg-stone-900 text-white p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-3 max-w-xl">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full">
+          نموذج أولي • One Size
+        </span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight">
+          إطلالات كاجوال أنيقة من Dora Store
+        </h1>
+        <p class="text-stone-300 text-sm sm:text-base leading-relaxed">
+          اختار اللون المناسب من الهودي أو الجاكيت، أضفه للسلة، وأكد حجزك مباشرة عبر واتساب أو استفسر قبل الحجز.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="#products" class="px-5 py-3 rounded-xl bg-white text-stone-900 font-bold text-sm hover:bg-stone-100 transition">
+          تصفح المنتجات
+        </a>
+        <a href="https://wa.me/201270927246?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Dora%20Store%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D9%82%D8%A8%D9%84%20%D8%AA%D8%A3%D9%83%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 transition">
+          استفسر على واتساب
+        </a>
+      </div>
     </div>
   </section>
 
-  <main class="container">
-    <h2 class="section-title">أحدث الموديلات</h2>
-    <div class="grid" id="productsGrid"></div>
+  <!-- Products -->
+  <main id="products" class="max-w-6xl mx-auto px-4 py-8 flex-1 w-full">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-extrabold text-stone-900">المنتجات</h2>
+      <span class="text-sm text-stone-500">جميع القطع متاحة بمقاس One Size</span>
+    </div>
+
+    <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
   </main>
 
-  <div class="backdrop" id="cartModal" aria-hidden="true">
-    <div class="modal">
-      <div class="modal-head">
-        <h2>سلة التسوق</h2>
-        <button class="close-btn" id="closeCartBtn" aria-label="إغلاق">&times;</button>
+  <!-- Footer -->
+  <footer class="bg-white border-t border-stone-200 mt-12">
+    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-stone-600">
+      <div>© <span id="year"></span> Dora Store — جميع الحقوق محفوظة</div>
+      <div>للتواصل والاستفسار: <a href="https://wa.me/201270927246" target="_blank" rel="noopener" class="font-bold text-stone-900 underline">01270927246</a></div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/201270927246?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Dora%20Store%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AD%D8%A7%D8%AC%D8%A9%20%D9%82%D8%A8%D9%84%20%D9%85%D8%A7%20%D8%A3%D8%A3%D9%83%D8%AF%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2"
+    target="_blank"
+    rel="noopener"
+    aria-label="تواصل معنا عبر واتساب"
+    class="fixed bottom-5 left-5 z-40 flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-3 rounded-full shadow-xl transition"
+  >
+    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+      <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.86 11.86 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43ZM12.08 21.8a9.85 9.85 0 0 1-5.02-1.37l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.51-5.27c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.89 6.98c0 5.44-4.43 9.87-9.86 9.87Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+    </svg>
+    <span class="text-sm font-bold">واتساب</span>
+  </a>
+
+  <!-- Cart Drawer -->
+  <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-black/50 z-50 hidden"></div>
+  <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-stone-200 flex items-center justify-between">
+      <h3 class="text-lg font-extrabold">سلة المشتريات</h3>
+      <button onclick="toggleCart(false)" class="text-stone-500 hover:text-stone-900 font-bold text-xl">✕</button>
+    </div>
+
+    <div id="cart-items" class="p-5 flex-1 overflow-y-auto space-y-3"></div>
+
+    <div class="p-5 border-t border-stone-200 space-y-4 bg-stone-50">
+      <div class="flex items-center justify-between text-base font-extrabold">
+        <span>الإجمالي</span>
+        <span><span id="cart-total">0</span> جنيه</span>
       </div>
 
-      <div id="cartItems"></div>
-      <div class="total-row" id="cartTotal">الإجمالي: 0 ج.م</div>
+      <div class="space-y-2">
+        <input id="customer-name" type="text" placeholder="الاسم بالكامل" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white" />
+        <input id="customer-phone" type="tel" placeholder="رقم الموبايل" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white" />
+        <input id="customer-address" type="text" placeholder="العنوان / المحافظة" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white" />
+      </div>
 
-      <form id="checkoutForm" class="form-fields">
-        <input type="text" id="custName" placeholder="الاسم بالكامل" required />
-        <input type="tel" id="custPhone" placeholder="رقم الموبايل (11 رقم)" required />
-        <input type="text" id="custAddress" placeholder="المحافظة والعنوان بالتفصيل" required />
-        <button type="submit" class="wa-btn">تأكيد الطلب عبر واتساب</button>
-      </form>
+      <button onclick="checkoutWhatsApp()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">
+        تأكيد الحجز عبر واتساب
+      </button>
     </div>
-  </div>
+  </aside>
 
   <script>
-    const BRAND_NAME = "DORA STOR";
-    const WHATSAPP_NUMBER = "201270927246";
-    const SIZE_LABEL = "وان سايز (65 - 85 كجم)";
+    const WHATSAPP_NUMBER = '201270927246';
 
-    const PRODUCTS = [
+    const products = [
       {
-        id: 1,
-        name: "جاكيت وتر بروف - بني",
-        price: 500,
-        colors: ["بني", "أحمر", "أسود"],
-        image: "photo_5825780347554173756_y.jpg"
-      },
-      {
-        id: 2,
-        name: "جاكيت وتر بروف - أحمر",
-        price: 500,
-        colors: ["أحمر", "بني", "أسود"],
-        image: "photo_5859668077606277162_y.jpg"
-      },
-      {
-        id: 3,
-        name: "جاكيت وتر بروف - أسود",
-        price: 500,
-        colors: ["أسود", "بني", "أحمر"],
-        image: "photo_5859668077606277163_y.jpg"
-      },
-      {
-        id: 4,
-        name: "هودي ميلتون - بيج",
+        id: 'hoodie',
+        name: 'هودي كاجوال',
+        enName: 'Hoodie',
+        category: 'hoodie',
         price: 450,
-        colors: ["بيج", "أسود", "نبيتي"],
-        image: "photo_5825780347554173752_y.jpg"
+        size: 'One Size',
+        description: 'هودي واسع مريح بتصميم عصري وخامة ناعمة.',
+        variants: [
+          {
+            color: 'عنابي',
+            enColor: 'Burgundy',
+            hex: '#6b1d2f',
+            candidates: [
+              'hoodie-burgundy.jpg',
+              'hoodieburgundyjpg',
+              'hoodie-burgundy.jpeg',
+              'hoodie-burgundy.png',
+              'hoodie-burgundy.webp'
+            ]
+          },
+          {
+            color: 'أسود',
+            enColor: 'Black',
+            hex: '#1c1917',
+            candidates: [
+              'hoodie-black.jpg',
+              'hoodie-black.jpeg',
+              'hoodie-black.png',
+              'hoodie-black.webp'
+            ]
+          },
+          {
+            color: 'أوف وايت',
+            enColor: 'Beige',
+            hex: '#e7e2da',
+            candidates: [
+              'hoodie-beige.jpg',
+              'hoodie-beige.jpeg',
+              'hoodie-beige.png',
+              'hoodie-beige.webp'
+            ]
+          }
+        ]
       },
       {
-        id: 5,
-        name: "هودي ميلتون - أسود",
-        price: 450,
-        colors: ["أسود", "بيج", "نبيتي"],
-        image: "photo_5825780347554173751_y.jpg"
-      },
-      {
-        id: 6,
-        name: "هودي ميلتون - نبيتي",
-        price: 450,
-        colors: ["نبيتي", "بيج", "أسود"],
-        image: "photo_5825780347554173750_y.jpg"
+        id: 'jacket',
+        name: 'جاكيت كاجوال',
+        enName: 'Jacket',
+        category: 'jacket',
+        price: 600,
+        size: 'One Size',
+        description: 'جاكيت عملي أنيق مناسب للخروج اليومي.',
+        variants: [
+          {
+            color: 'بني',
+            enColor: 'Brown',
+            hex: '#5c4033',
+            candidates: [
+              'jacket-brown.jpg',
+              'jacket-brown.jpeg',
+              'jacket-brown.png',
+              'jacket-brown.webp'
+            ]
+          },
+          {
+            color: 'أحمر',
+            enColor: 'Red',
+            hex: '#c81e1e',
+            candidates: [
+              'jacket-red.jpg',
+              'jacket-red.jpeg',
+              'jacket-red.png',
+              'jacket-red.webp'
+            ]
+          },
+          {
+            color: 'أسود',
+            enColor: 'Black',
+            hex: '#18181b',
+            candidates: [
+              'jacket-black.jpg',
+              'jacket-black.jpeg',
+              'jacket-black.png',
+              'jacket-black.webp'
+            ]
+          }
+        ]
       }
     ];
 
+    const selectedVariantIndex = { hoodie: 0, jacket: 0 };
+    const customImageOverrides = {};
+    let currentFilter = 'all';
     let cart = [];
 
+    function getVariantKey(productId, variantIndex) {
+      return `${productId}-${variantIndex}`;
+    }
+
+    function tryNextImageSource(imgEl, productId, variantIndex, enName, enColor, hex) {
+      const key = getVariantKey(productId, variantIndex);
+      if (customImageOverrides[key]) return;
+
+      const product = products.find(p => p.id === productId);
+      const variant = product?.variants[variantIndex];
+      const candidates = variant?.candidates || [];
+      const currentAttempt = Number(imgEl.dataset.attempt || '0');
+
+      if (currentAttempt < candidates.length) {
+        imgEl.dataset.attempt = String(currentAttempt + 1);
+        imgEl.src = candidates[currentAttempt];
+        return;
+      }
+
+      const parent = imgEl.parentElement;
+      const isLight = ['#e7e2da'].includes(hex.toLowerCase());
+      const textColor = isLight ? '#1f1a18' : '#ffffff';
+      parent.innerHTML = `
+        <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center" style="background-color:${hex};color:${textColor};">
+          <div class="text-xs uppercase tracking-widest opacity-80 mb-2">Dora Store</div>
+          <div class="text-2xl font-extrabold">${enName}</div>
+          <div class="text-sm opacity-90 mt-1">${enColor} • One Size</div>
+        </div>
+      `;
+    }
+
+    function setCustomVariantImage(productId, variantIndex, file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        customImageOverrides[getVariantKey(productId, variantIndex)] = reader.result;
+        renderProducts();
+      };
+      reader.readAsDataURL(file);
+    }
+
     function renderProducts() {
-      const grid = document.getElementById("productsGrid");
-      grid.innerHTML = PRODUCTS.map(p => `
-        <article class="card">
-          <img src="${p.image}" alt="${p.name}" />
-          <div class="card-body">
-            <div class="card-top">
-              <span class="card-title">${p.name}</span>
-              <span class="card-price">${p.price} ج.م</span>
+      const grid = document.getElementById('products-grid');
+      const filtered = currentFilter === 'all'
+        ? products
+        : products.filter(p => p.category === currentFilter);
+
+      grid.innerHTML = filtered.map(product => {
+        const idx = selectedVariantIndex[product.id] || 0;
+        const variant = product.variants[idx];
+        const overrideSrc = customImageOverrides[getVariantKey(product.id, idx)];
+        const initialSrc = overrideSrc || variant.candidates[0];
+
+        return `
+          <article class="bg-white rounded-3xl border border-stone-200 overflow-hidden shadow-sm flex flex-col">
+            <div class="aspect-[3/4] bg-stone-100 overflow-hidden">
+              <img
+                id="img-${product.id}"
+                data-attempt="1"
+                src="${initialSrc}"
+                alt="${product.name} - ${variant.color}"
+                class="w-full h-full object-cover"
+                onerror="tryNextImageSource(this, '${product.id}', ${idx}, '${product.enName}', '${variant.enColor}', '${variant.hex}')"
+              />
             </div>
-            <div class="card-size">${SIZE_LABEL}</div>
-            <select id="color-${p.id}">
-              ${p.colors.map(c => `<option value="${c}">لون: ${c}</option>`).join("")}
-            </select>
-            <button class="add-btn" onclick="addToCart(${p.id})">إضافة للسلة</button>
-          </div>
-        </article>
-      `).join("");
+
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+              <div class="space-y-2">
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="text-xl font-extrabold text-stone-900">${product.name}</h3>
+                  <span class="text-lg font-extrabold text-rose-700">${product.price} جنيه</span>
+                </div>
+                <p class="text-sm text-stone-600">${product.description}</p>
+              </div>
+
+              <div class="space-y-4">
+                <div class="flex items-center justify-between text-sm">
+                  <span class="font-semibold text-stone-700">اللون: <strong id="color-label-${product.id}">${variant.color}</strong></span>
+                  <div class="flex items-center gap-2">
+                    ${product.variants.map((v, i) => `
+                      <button
+                        type="button"
+                        onclick="selectVariant('${product.id}', ${i})"
+                        title="${v.color}"
+                        class="w-7 h-7 rounded-full border-2 ${i === idx ? 'border-rose-700 scale-110' : 'border-stone-300'} transition"
+                        style="background-color: ${v.hex}"
+                      ></button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between text-sm">
+                  <span class="font-semibold text-stone-700">المقاس:</span>
+                  <span class="px-3 py-1 rounded-lg bg-stone-100 text-stone-900 font-bold">${product.size}</span>
+                </div>
+
+                <label class="block text-center text-xs font-semibold text-stone-600 cursor-pointer py-2 rounded-xl border border-dashed border-stone-300 hover:bg-stone-50">
+                  تغيير صورة اللون من الجهاز (اختياري)
+                  <input type="file" accept="image/*" class="hidden" onchange="setCustomVariantImage('${product.id}', ${idx}, this.files[0])" />
+                </label>
+
+                <button
+                  type="button"
+                  onclick="addToCart('${product.id}')"
+                  class="w-full py-3 rounded-xl bg-stone-900 hover:bg-rose-700 text-white font-bold text-sm transition"
+                >
+                  أضف إلى السلة
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function selectVariant(productId, index) {
+      selectedVariantIndex[productId] = index;
+      renderProducts();
+    }
+
+    function filterProducts(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.className = active
+          ? 'filter-btn px-3 py-1.5 rounded-full text-sm font-semibold bg-stone-900 text-white'
+          : 'filter-btn px-3 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200';
+      });
+      renderProducts();
     }
 
     function addToCart(productId) {
-      const product = PRODUCTS.find(p => p.id === productId);
-      const color = document.getElementById(`color-${productId}`).value;
-      const existing = cart.find(item => item.id === productId && item.color === color);
+      const product = products.find(p => p.id === productId);
+      const variant = product.variants[selectedVariantIndex[productId] || 0];
+      const key = `${product.id}-${variant.color}`;
 
+      const existing = cart.find(item => item.key === key);
       if (existing) {
         existing.qty += 1;
       } else {
-        cart.push({ ...product, color, qty: 1 });
+        cart.push({
+          key,
+          name: product.name,
+          color: variant.color,
+          size: product.size,
+          price: product.price,
+          qty: 1
+        });
       }
       updateCartUI();
+      toggleCart(true);
     }
 
-    function removeFromCart(index) {
-      cart.splice(index, 1);
+    function changeQty(key, delta) {
+      const item = cart.find(i => i.key === key);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.key !== key);
+      }
       updateCartUI();
     }
 
     function updateCartUI() {
-      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const countEl = document.getElementById('cart-count');
+      const itemsEl = document.getElementById('cart-items');
+      const totalEl = document.getElementById('cart-total');
 
-      document.getElementById("openCartBtn").textContent = `السلة ( ${totalQty} )`;
-      document.getElementById("cartTotal").textContent = `الإجمالي: ${totalPrice} ج.م`;
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
 
-      const list = document.getElementById("cartItems");
+      countEl.textContent = totalQty;
+      totalEl.textContent = totalPrice;
+
       if (!cart.length) {
-        list.innerHTML = `<div class="empty">السلة فارغة حالياً</div>`;
+        itemsEl.innerHTML = '<p class="text-center text-stone-500 text-sm py-10">السلة فارغة حالياً</p>';
         return;
       }
 
-      list.innerHTML = cart.map((item, idx) => `
-        <div class="cart-item">
+      itemsEl.innerHTML = cart.map(item => `
+        <div class="p-3 rounded-2xl border border-stone-200 flex items-center justify-between gap-3">
           <div>
-            <div><strong>${item.name}</strong></div>
-            <div class="item-meta">لون: ${item.color} | ${SIZE_LABEL} | الكمية: ${item.qty} | ${item.price * item.qty} ج.م</div>
+            <div class="font-bold text-sm text-stone-900">${item.name} (${item.color})</div>
+            <div class="text-xs text-stone-500">المقاس: ${item.size} • ${item.price} جنيه</div>
           </div>
-          <button class="remove-btn" onclick="removeFromCart(${idx})">حذف</button>
+          <div class="flex items-center gap-2">
+            <button onclick="changeQty('${item.key}', -1)" class="w-7 h-7 rounded-lg bg-stone-100 font-bold">-</button>
+            <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+            <button onclick="changeQty('${item.key}', 1)" class="w-7 h-7 rounded-lg bg-stone-100 font-bold">+</button>
+          </div>
         </div>
-      `).join("");
+      `).join('');
     }
 
-    const modal = document.getElementById("cartModal");
-    document.getElementById("openCartBtn").addEventListener("click", () => {
-      updateCartUI();
-      modal.classList.add("open");
-    });
-    document.getElementById("closeCartBtn").addEventListener("click", () => modal.classList.remove("open"));
-    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+    function toggleCart(show) {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-backdrop');
+      if (show) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('-translate-x-full');
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('-translate-x-full');
+      }
+    }
 
-    document.getElementById("checkoutForm").addEventListener("submit", (e) => {
-      e.preventDefault();
+    function checkoutWhatsApp() {
       if (!cart.length) {
-        alert("أضف منتجاً واحداً على الأقل للسلة.");
+        alert('أضف منتجاً واحداً على الأقل قبل تأكيد الحجز.');
         return;
       }
 
-      const name = document.getElementById("custName").value.trim();
-      const phone = document.getElementById("custPhone").value.trim().replace(/\s+/g, "");
-      const address = document.getElementById("custAddress").value.trim();
+      const name = document.getElementById('customer-name').value.trim();
+      const phone = document.getElementById('customer-phone').value.trim();
+      const address = document.getElementById('customer-address').value.trim();
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
 
-      if (!/^01[0125]\d{8}$/.test(phone)) {
-        alert("اكتب رقم موبايل مصري صحيح مكون من 11 رقم.");
-        return;
-      }
+      const lines = [
+        'طلب جديد من Dora Store:',
+        ...cart.map(i => `- ${i.name} | لون: ${i.color} | مقاس: ${i.size} | عدد: ${i.qty} | السعر: ${i.price * i.qty} جنيه`),
+        `الإجمالي: ${total} جنيه`
+      ];
 
-      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      const itemsLines = cart
-        .map(item => `- ${item.name} | لون: ${item.color} | ${SIZE_LABEL} | عدد: ${item.qty} | ${item.price * item.qty} ج.م`)
-        .join("\n");
+      if (name) lines.push(`الاسم: ${name}`);
+      if (phone) lines.push(`الموبايل: ${phone}`);
+      if (address) lines.push(`العنوان: ${address}`);
 
-      const message =
-        `طلب جديد - ${BRAND_NAME}\n` +
-        `الاسم: ${name}\n` +
-        `الموبايل: ${phone}\n` +
-        `العنوان: ${address}\n\n` +
-        `المنتجات:\n${itemsLines}\n\n` +
-        `الإجمالي: ${totalPrice} ج.م`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener');
+    }
 
-      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.open(waUrl, "_blank");
-    });
-
+    document.getElementById('year').textContent = new Date().getFullYear();
     renderProducts();
     updateCartUI();
   </script>
